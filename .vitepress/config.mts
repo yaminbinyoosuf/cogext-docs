@@ -7,6 +7,16 @@ export default defineConfig({
 
   appearance: 'dark',
 
+  // Google saw http/https and .html copies of every page with no canonical.
+  cleanUrls: true,
+  srcExclude: ['README.md'],
+  sitemap: { hostname: 'https://docs.cogextai.com' },
+  transformHead({ pageData }) {
+    if (pageData.relativePath === '404.md') return []
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    return [['link', { rel: 'canonical', href: `https://docs.cogextai.com/${path}` }]]
+  },
+
   head: [
     ['link', { rel: 'icon', href: '/favicon.png' }],
     ['meta', { name: 'theme-color', content: '#6366F1' }],
